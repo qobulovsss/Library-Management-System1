@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.librarymanagement.controller.AdminPanelController">
+    <content>
+        <VBox prefHeight="900.0" prefWidth="1200.0" spacing="18.0" styleClass="page-root">
+            <padding>
+                <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+            </padding>
+            <Label styleClass="title-text" text="Admin Panel"/>
+            <VBox spacing="12.0" styleClass="card">
+                <Label styleClass="section-title" text="Add Book"/>
+                <HBox spacing="10.0">
+                    <TextField fx:id="isbnField" promptText="ISBN"/>
+                    <TextField fx:id="titleField" promptText="Title"/>
+                    <TextField fx:id="authorField" promptText="Author"/>
+                    <TextField fx:id="subjectField" promptText="Subject"/>
+                </HBox>
+                <HBox spacing="10.0">
+                    <DatePicker fx:id="publicationDatePicker" promptText="Publication date"/>
+                    <TextField fx:id="copiesField" promptText="Copies"/>
+                    <Button onAction="#addBook" styleClass="primary-button" text="Add Book"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="12.0" styleClass="card">
+                <Label styleClass="section-title" text="Add User"/>
+                <HBox spacing="10.0">
+                    <TextField fx:id="nameField" promptText="Name"/>
+                    <TextField fx:id="emailField" promptText="Email"/>
+                    <TextField fx:id="passwordField" promptText="Password"/>
+                    <ComboBox fx:id="roleComboBox" prefWidth="160.0"/>
+                    <Button onAction="#addUser" styleClass="secondary-button" text="Add User"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="10.0" styleClass="card">
+                <Label styleClass="section-title" text="Books"/>
+                <TableView fx:id="booksTable" prefHeight="180.0">
+                    <columns>
+                        <TableColumn fx:id="bookIsbnColumn" prefWidth="180.0" text="ISBN"/>
+                        <TableColumn fx:id="bookTitleColumn" prefWidth="310.0" text="Title"/>
+                        <TableColumn fx:id="bookAuthorColumn" prefWidth="220.0" text="Author"/>
+                        <TableColumn fx:id="bookSubjectColumn" prefWidth="180.0" text="Subject"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            <VBox spacing="10.0" styleClass="card">
+                <Label styleClass="section-title" text="Users"/>
+                <TableView fx:id="usersTable" prefHeight="180.0">
+                    <columns>
+                        <TableColumn fx:id="userIdColumn" prefWidth="80.0" text="ID"/>
+                        <TableColumn fx:id="userNameColumn" prefWidth="250.0" text="Name"/>
+                        <TableColumn fx:id="userEmailColumn" prefWidth="320.0" text="Email"/>
+                        <TableColumn fx:id="userRoleColumn" prefWidth="180.0" text="Role"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            <VBox spacing="10.0" styleClass="card">
+                <Label styleClass="section-title" text="Inventory"/>
+                <TableView fx:id="inventoryTable" prefHeight="180.0">
+                    <columns>
+                        <TableColumn fx:id="barcodeColumn" prefWidth="160.0" text="Barcode"/>
+                        <TableColumn fx:id="inventoryTitleColumn" prefWidth="420.0" text="Title"/>
+                        <TableColumn fx:id="inventoryStatusColumn" prefWidth="180.0" text="Status"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            <VBox spacing="10.0" styleClass="card">
+                <Label styleClass="section-title" text="Active Borrow Records"/>
+                <TableView fx:id="activeBorrowsTable" prefHeight="180.0">
+                    <columns>
+                        <TableColumn fx:id="borrowMemberColumn" prefWidth="220.0" text="Member"/>
+                        <TableColumn fx:id="borrowTitleColumn" prefWidth="420.0" text="Title"/>
+                        <TableColumn fx:id="borrowDueDateColumn" prefWidth="180.0" text="Due Date"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            <Button onAction="#goBack" styleClass="ghost-button" text="Back"/>
+        </VBox>
+    </content>
+</ScrollPane>

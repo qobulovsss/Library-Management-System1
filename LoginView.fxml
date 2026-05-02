@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="760.0" prefWidth="1200.0" spacing="18.0" styleClass="page-root"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.librarymanagement.controller.LoginController">
+    <padding>
+        <Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/>
+    </padding>
+    <Label styleClass="title-text" text="Library Management System"/>
+    <Label styleClass="subtitle-text" text="Sign in as Librarian or Member"/>
+    <VBox maxWidth="380.0" spacing="12.0" styleClass="card">
+        <Label text="Email"/>
+        <TextField fx:id="emailField" promptText="admin@library.com or member@library.com"/>
+        <Label text="Password"/>
+        <PasswordField fx:id="passwordField" promptText="Enter password"/>
+        <Button maxWidth="1.7976931348623157E308" onAction="#handleLogin" styleClass="primary-button" text="Login"/>
+        <Label wrapText="true" text="Demo accounts: admin@library.com / admin123, member@library.com / member123"/>
+    </VBox>
+</VBox>
